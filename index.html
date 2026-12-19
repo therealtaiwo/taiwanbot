@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#01301c" />
+    <title>Apex FX Desk — Dashboard | taiwan</title>
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <style>
+      :root {
+        --green: #01301c;
+        --cream: #f8efe4;
+        --gold: #c9a227;
+        --paper: #fffaf3;
+        --ink: #18271f;
+        --muted: #5f6b63;
+        --line: #e4d9cb;
+        --soft: #e6dccb;
+        --serif: "Newsreader", Georgia, serif;
+        --sans: "DM Sans", system-ui, sans-serif;
+        --ui: "Outfit", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--green);
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font: 400 1rem/1.65 var(--sans);
+        -webkit-text-size-adjust: 100%;
+      }
+      ::selection {
+        background: var(--gold);
+        color: var(--green);
+      }
+      .hero {
+        background: var(--green);
+        color: var(--cream);
+        padding: 1.25rem 1.25rem 2rem;
+      }
+      .wrap {
+        max-width: 46rem;
+        margin: 0 auto;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(248, 239, 228, 0.2);
+        margin-bottom: 1.4rem;
+      }
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .brand-lockup img {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        object-fit: cover;
+        border: 1px solid rgba(248, 239, 228, 0.28);
+      }
+      .eyebrow {
+        font: 500 0.82rem var(--ui);
+        color: var(--gold);
+        letter-spacing: 0.02em;
+        margin: 0 0 0.35rem;
+      }
+      h1 {
+        font: 400 clamp(1.85rem, 6vw, 2.5rem) / 1.08 var(--serif);
+        letter-spacing: -0.03em;
+        color: var(--cream);
+        margin: 0 0 0.45rem;
+      }
+      .sub {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--soft);
+        max-width: 34rem;
+      }
+      .role-pill {
+        font: 500 0.78rem var(--ui);
+        color: var(--cream);
+        border: 1px solid rgba(201, 162, 39, 0.7);
+        border-radius: 999px;
+        padding: 0.28rem 0.8rem;
+        white-space: nowrap;
+      }
+      .strip {
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 0.9rem 1.25rem;
+      }
+      .strip .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+      }
+      .strip p {
+        margin: 0;
+        border-left: 2px solid var(--gold);
+        padding-left: 0.65rem;
+        font: 500 0.85rem var(--ui);
+        color: var(--ink);
+      }
+      main {
+        padding: 1.5rem 1.25rem 2.5rem;
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .tabs button {
+        font: 500 0.875rem var(--ui);
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.5rem 1.15rem;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--green);
+        color: var(--cream);
+        border-color: var(--green);
+      }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1.25rem 1.35rem;
+        margin-bottom: 1rem;
+      }
+      .card h2 {
+        font: 500 1.35rem/1.15 var(--serif);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin: 0 0 0.85rem;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.93rem;
+      }
+      .row:last-child {
+        border-bottom: none;
+      }
+      .row span {
+        color: var(--muted);
+      }
+      .row strong {
+        font-family: var(--ui);
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .stages {
+        margin: 0.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .stages li {
+        position: relative;
+        padding: 0.1rem 0 0.9rem 1.35rem;
+        border-left: 1px solid rgba(201, 162, 39, 0.7);
+      }
+      .stages li:last-child {
+        padding-bottom: 0.1rem;
+      }
+      .stages li::before {
+        content: "";
+        position: absolute;
+        left: -4.5px;
+        top: 0.45rem;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .stages .stg {
+        display: block;
+        font: 500 0.78rem var(--ui);
+        color: var(--muted);
+      }
+      .stages strong {
+        display: block;
+        font: 500 1.1rem var(--serif);
+        color: var(--ink);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .stat-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 2px solid var(--green);
+        border-radius: 8px;
+        padding: 1rem 1.1rem;
+      }
+      .stat-val {
+        font: 400 2rem/1 var(--serif);
+        color: var(--green);
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      .stat-lbl {
+        font: 500 0.82rem var(--ui);
+        color: var(--muted);
+      }
+      .offer-box {
+        border-left: 2px solid var(--gold);
+        padding-left: 0.9rem;
+      }
+      .code-pill {
+        display: inline-block;
+        margin-top: 0.4rem;
+        font: 600 0.82rem var(--ui);
+        background: var(--green);
+        color: var(--cream);
+        padding: 0.2rem 0.65rem;
+        border-radius: 4px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 0.85rem 0;
+      }
+      details:last-of-type {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font: 500 0.95rem var(--ui);
+        list-style: none;
+        padding-right: 1.5rem;
+        position: relative;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        top: -0.15rem;
+        font-size: 1.25rem;
+        color: var(--muted);
+      }
+      details[open] summary::after {
+        content: "\2212";
+      }
+      details p {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .disclaimer {
+        font-size: 0.86rem;
+        color: var(--muted);
+        border-left: 2px solid var(--gold);
+        padding-left: 0.85rem;
+        margin: 0;
+      }
+      footer {
+        background: var(--green);
+        color: var(--cream);
+        padding: 1.5rem 1.25rem 2rem;
+        font-size: 0.85rem;
+      }
+      footer .foot-inner {
+        max-width: 46rem;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      footer .powered {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font: 500 0.85rem var(--ui);
+        color: var(--soft);
+      }
+      footer .powered img {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+      }
+      footer a {
+        color: var(--cream);
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-underline-offset: 0.3em;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="nav">
+          <div class="brand-lockup">
+            <span style="display:inline-flex;align-items:center;justify-content:center;padding:0.25rem 0.65rem;border-radius:7px;background:#01301c;border:1px solid rgba(201,162,39,0.55);font:700 0.95rem var(--ui);letter-spacing:-0.03em;color:#f8efe4">taiwan</span>
+            <span style="font: 500 0.9rem var(--ui); color: var(--soft)"
+              >Desk Portal</span
+            >
+          </div>
+          <span class="role-pill" id="roleBadge">Preview Mode</span>
+        </nav>
+        <p class="eyebrow">Structured Forex Onboarding · Zero Hype</p>
+        <h1 id="brandName">Apex FX Desk (Demo)</h1>
+        <p class="sub" id="tagline">
+          Structured execution, honest expectations, zero hype.
+        </p>
+      </div>
+    </header>
+
+    <div class="strip">
+      <div class="wrap">
+        <p>Clear progression from bot to owner.</p>
+        <p>Zero profit promises, honest expectations.</p>
+        <p>Single-use verified channel access.</p>
+      </div>
+    </div>
+
+    <main>
+      <div class="wrap">
+        <div class="tabs" role="tablist">
+          <button id="btnMember" role="tab" aria-selected="true">
+            Member View
+          </button>
+          <button id="btnOwner" role="tab" aria-selected="false">
+            Owner View
+          </button>
+        </div>
+
+        <section id="memberView">
+          <div class="card">
+            <h2>Your Progression & Access</h2>
+            <div class="row">
+              <span>Current Stage</span>
+              <strong id="mStage">4/4 · Active Member</strong>
+            </div>
+            <div class="row">
+              <span>Paid VIP Status</span>
+              <strong id="mVip">Monthly VIP · Active</strong>
+            </div>
+            <div class="row">
+              <span>Broker Free VIP</span>
+              <strong id="mIb">Exness · Approved</strong>
+            </div>
+            <div class="row">
+              <span>Your Referrals</span>
+              <strong id="mRefs">3 invited</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>How Each Path Works</h2>
+            <ul class="stages">
+              <li>
+                <span class="stg">Path 1 · Any Broker</span>
+                <strong>Paid VIP Signals</strong>
+                <span class="stg"
+                  >Flat monthly or quarterly plan. One-time invite link into your
+                  private VIP channel + 3d & 24h renewal reminders.</span
+                >
+              </li>
+              <li>
+                <span class="stg">Path 2 · Independence</span>
+                <strong>Mentorship & Classes</strong>
+                <span class="stg"
+                  >3-tap track matcher, structured syllabus, and direct owner
+                  handoff + 1-tap student enrolment.</span
+                >
+              </li>
+              <li>
+                <span class="stg">Path 3 · Enquiry Only</span>
+                <strong>Capital Management</strong>
+                <span class="stg"
+                  >Zero bot funds. Risk disclaimer logged before private owner
+                  review.</span
+                >
+              </li>
+              <li>
+                <span class="stg">Path 4 · $0/mo (Broker Link)</span>
+                <strong>Free VIP via Broker Link</strong>
+                <span class="stg"
+                  >Followers fund under your broker partner link. 1-tap approval
+                  + optional 30-day active check.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Active Timed Offers</h2>
+            <div class="offer-box" id="offersBox">
+              <strong>Quarterly VIP Launch Offer ($20 OFF)</strong><br />
+              <span style="color: var(--muted); font-size: 0.9rem"
+                >Save an extra $20 on Quarterly VIP before the timer ends.</span
+              ><br />
+              <span class="code-pill">CODE: APEX20</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Referral Leaderboard</h2>
+            <div id="leaderboardBox">
+              <div class="row">
+                <span>1. @alex_fx</span><strong>8 referrals</strong>
+              </div>
+              <div class="row">
+                <span>2. @maya_trades</span><strong>5 referrals</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Quick Questions</h2>
+            <details>
+              <summary>What does it take to maintain access each month?</summary>
+              <p>
+                Free VIP via Broker Link requires $0/mo — just keep your partner
+                broker account funded and active. Paid VIP renews on your chosen
+                cycle with 3-day and 24-hour reminders.
+              </p>
+            </details>
+            <details>
+              <summary>Does this bot handle my money or promise profits?</summary>
+              <p>
+                Never. We never hold client funds or promise returns. All
+                signals and mentorship are educational analysis.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section id="ownerView" style="display: none">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-val" id="oUsers">48</span>
+              <span class="stat-lbl">Total Bot Users</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val" id="oSupport">2</span>
+              <span class="stat-lbl">Open Support Msgs</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val" id="oLeads">9</span>
+              <span class="stat-lbl">Mentorship Leads</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val" id="oCap">3</span>
+              <span class="stat-lbl">Capital Enquiries</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Coordinated Owner Workflow</h2>
+            <p style="margin: 0; color: var(--muted); font-size: 0.94rem">
+              Instant 1-tap broker approvals, manual payment confirmations, and
+              high-intent mentorship or capital enquiries arrive straight inside
+              your Telegram chat. Use this portal for clean oversight and live
+              counts.
+            </p>
+          </div>
+        </section>
+
+        <div class="card">
+          <p class="disclaimer">
+            <strong>Risk & Data Notice:</strong> Forex and CFD trading carry
+            substantial risk of loss. This assistant coordinates onboarding,
+            channel access, and support with zero profit promises and never
+            touches trading funds.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="powered">
+          <span style="display:inline-flex;align-items:center;justify-content:center;padding:0.15rem 0.45rem;border-radius:5px;background:#01301c;border:1px solid rgba(201,162,39,0.45);font:700 0.78rem var(--ui);letter-spacing:-0.03em;color:#f8efe4">taiwan</span>
+          <span id="poweredFooter">Powered by taiwan</span>
+        </div>
+        <a href="https://taiwanwrites.github.io/" target="_blank" rel="noopener"
+          >taiwanwrites.github.io</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      const btnMember = document.getElementById("btnMember");
+      const btnOwner = document.getElementById("btnOwner");
+      const memberView = document.getElementById("memberView");
+      const ownerView = document.getElementById("ownerView");
+
+      function setTab(tab) {
+        btnMember.setAttribute("aria-selected", String(tab === "member"));
+        btnOwner.setAttribute("aria-selected", String(tab === "owner"));
+        memberView.style.display = tab === "member" ? "block" : "none";
+        ownerView.style.display = tab === "owner" ? "block" : "none";
+      }
+      btnMember.onclick = () => setTab("member");
+      btnOwner.onclick = () => setTab("owner");
+
+      window.addEventListener("DOMContentLoaded", async () => {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          tg.ready();
+          tg.expand();
+        }
+        const params = new URLSearchParams(window.location.search);
+        const apiBase = params.get("api");
+        const traderSlug = params.get("trader") || "demo-trader";
+        if (!tg || !tg.initData || !apiBase) return;
+
+        try {
+          const authRes = await fetch(`${apiBase}/auth`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              trader_slug: traderSlug,
+              initData: tg.initData,
+            }),
+          }).then((r) => r.json());
+          if (!authRes.ok) return;
+
+          document.getElementById("brandName").textContent =
+            authRes.branding.brandName;
+          document.getElementById("tagline").textContent =
+            authRes.branding.tagline || "";
+          document.getElementById("roleBadge").textContent =
+            authRes.role === "owner" ? "Owner" : "Live Preview";
+          document.getElementById("poweredFooter").textContent =
+            `Powered by ${authRes.branding.poweredBy || "taiwan"}`;
+          if (authRes.role !== "owner" && traderSlug !== "demo-trader") {
+            btnOwner.style.display = "none";
+          }
+
+          const dash = await fetch(`${apiBase}/dashboard`, {
+            headers: { Authorization: `Bearer ${authRes.token}` },
+          }).then((r) => r.json());
+          if (!dash.ok) return;
+
+          if (dash.member?.user) {
+            document.getElementById("mStage").textContent =
+              dash.member.user.journey_stage;
+          }
+          document.getElementById("mRefs").textContent =
+            `${dash.member?.referralCount ?? 0} invited`;
+          if (dash.ownerStats) {
+            document.getElementById("oUsers").textContent =
+              dash.ownerStats.totalUsers;
+            document.getElementById("oSupport").textContent =
+              dash.ownerStats.openSupport;
+            document.getElementById("oLeads").textContent =
+              dash.ownerStats.mentorshipLeads;
+            document.getElementById("oCap").textContent =
+              dash.ownerStats.capitalEnquiries;
+          }
+        } catch (err) {
+          console.error("Mini App auth failed:", err);
+        }
+      });
+    </script>
+  </body>
+</html>
